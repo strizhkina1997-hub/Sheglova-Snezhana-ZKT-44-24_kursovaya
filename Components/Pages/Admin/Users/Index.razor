@@ -13,7 +13,7 @@
 
 <AuthorizeView Roles="Administrator">
     <p>
-        <a href="/admin/users/create">Добавить пользователя</a>
+      <a href="/admin/users/create" class="btn btn-success mb-3">➕ Добавить пользователя</a>
     </p>
 </AuthorizeView>
 
@@ -22,11 +22,11 @@
     <PropertyColumn Title="ФИО" Property="u => u.FullName" />
     <PropertyColumn Title="Роль" Property="u => u.Role" />
     <PropertyColumn Title="Дата регистрации" Property="u => u.CreatedAt.ToShortDateString()" />
-    <TemplateColumn Context="u">
-        <a href="/admin/users/edit/@u.Id">Редактировать</a> |
-        <a href="/admin/users/details/@u.Id">Просмотр</a> |
-        <a href="/admin/users/delete/@u.Id">Удалить</a>
-    </TemplateColumn>
+   <TemplateColumn Context="u">
+    <a href="/admin/users/edit/@u.Id" class="btn btn-sm btn-outline-primary me-1">Редактировать</a>
+    <a href="/admin/users/details/@u.Id" class="btn btn-sm btn-outline-secondary me-1">Просмотр</a>
+    <a href="/admin/users/delete/@u.Id" class="btn btn-sm btn-outline-danger">Удалить</a>
+</TemplateColumn>
 </QuickGrid>
 
 @code {

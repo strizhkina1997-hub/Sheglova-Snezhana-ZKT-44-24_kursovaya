@@ -11,7 +11,7 @@
 
 <AuthorizeView Roles="Administrator">
     <p>
-        <a href="/departments/create">Добавить отдел</a>
+       <a href="/departments/create" class="btn btn-success mb-3">➕ Добавить отдел</a>
     </p>
 </AuthorizeView>
 
@@ -19,12 +19,12 @@
     <PropertyColumn Title="Название" Property="d => d.Name" />
     <PropertyColumn Title="Описание" Property="d => d.Description" />
     <TemplateColumn Context="d">
-        <AuthorizeView Roles="Administrator">
-            <a href="/departments/edit/@d.DepartmentId">Редактировать</a>
-            <a href="/departments/delete/@d.DepartmentId">Удалить</a>
-        </AuthorizeView>
-        <a href="/departments/details/@d.DepartmentId">Просмотр</a>
-    </TemplateColumn>
+    <AuthorizeView Roles="Administrator">
+        <a href="/departments/edit/@d.DepartmentId" class="btn btn-sm btn-outline-primary me-1">Редактировать</a>
+        <a href="/departments/delete/@d.DepartmentId" class="btn btn-sm btn-outline-danger">Удалить</a>
+    </AuthorizeView>
+    <a href="/departments/details/@d.DepartmentId" class="btn btn-sm btn-outline-secondary">Просмотр</a>
+</TemplateColumn>
 </QuickGrid>
 
 @code {

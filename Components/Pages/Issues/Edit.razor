@@ -35,10 +35,11 @@
         <div class="mb-3">
             <label class="form-label">Тип:</label>
             <InputSelect @bind-Value="issue.Type" class="form-control">
-                <option value="Задача">Задача</option>
-                <option value="Ошибка">Ошибка</option>
-                <option value="История">История</option>
-                <option value="Эпик">Эпик</option>
+                <option value="Разработка инструкции">Разработка инструкции</option>
+                <option value="Разработка ВНД">Разработка ВНД</option>
+                <option value="Обновление инструкции">Обновление инструкции</option>
+                <option value="Обновление ВНД">Обновление ВНД</option>
+                <option value="Разработка требований для разработчиков">Разработка требований для разработчиков</option>
             </InputSelect>
         </div>
         <div class="mb-3">
@@ -98,7 +99,7 @@ else
 {
     <p>Задача не найдена.</p>
 }
-<a href="/issues">Назад к списку</a>
+<a href="/issues" class="btn btn-outline-secondary mt-3">← Назад к списку</a>
 
 @code {
     [Parameter]
@@ -132,7 +133,6 @@ else
         var dbIssue = await context.Issues.FindAsync(IssueId);
         if (dbIssue is null) return;
 
-        // Переносим все изменяемые поля
         dbIssue.Title = issue.Title;
         dbIssue.Description = issue.Description;
         dbIssue.ProjectId = issue.ProjectId;

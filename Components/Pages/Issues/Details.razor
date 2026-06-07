@@ -33,17 +33,36 @@
         <dt>Срок:</dt>
         <dd>@issue.DueDate?.ToShortDateString()</dd>
     </dl>
+
+    <h4 class="mt-4">Прикреплённые файлы</h4>
+    @if (attachments.Any())
+    {
+        <ul>
+            @foreach (var att in attachments)
+            {
+                <li>
+                    <a href="@att.FilePath" target="_blank">@att.FileName</a>
+                    (@att.UploadedAt.ToShortDateString())
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Нет прикреплённых файлов.</p>
+    }
 }
 else
 {
     <p>Задача не найдена.</p>
 }
-<a href="/issues">Назад к списку</a>
+<a href="/issues" class="btn btn-outline-secondary mt-3">← Назад к списку</a>
 
 @code {
     [Parameter]
     public int IssueId { get; set; }
     private Issue? issue;
+    private List<Attachment> attachments = new();
 
     protected override async Task OnInitializedAsync()
     {
@@ -56,5 +75,12 @@ else
             .Include(i => i.Reporter)
             .Include(i => i.CurrentDepartment)
             .FirstOrDefaultAsync(i => i.IssueId == IssueId);
+
+        if (issue is not null)
+        {
+            attachments = await context.Attachments
+                .Where(a => a.IssueId == IssueId)
+                .ToListAsync();
+        }
     }
 }

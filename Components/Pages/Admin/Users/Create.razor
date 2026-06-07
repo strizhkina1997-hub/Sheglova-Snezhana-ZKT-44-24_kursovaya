@@ -103,7 +103,7 @@ protected override async Task OnInitializedAsync()
 {
     using var context = DbFactory.CreateDbContext();
     departments = await context.Departments
-        .Include(d => d.Head)        // <-- обязательно эта строка
+        .Include(d => d.Head)       
         .ToListAsync();
 }
 

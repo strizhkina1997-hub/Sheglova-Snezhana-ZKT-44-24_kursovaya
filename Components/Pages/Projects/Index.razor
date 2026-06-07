@@ -11,7 +11,7 @@
 
 <AuthorizeView Roles="Administrator">
     <p>
-        <a href="/projects/create">Добавить проект</a>
+      <a href="/projects/create" class="btn btn-success mb-3">➕ Добавить проект</a>
     </p>
 </AuthorizeView>
 
@@ -21,12 +21,12 @@
     <PropertyColumn Title="Владелец" Property="p => p.Owner.FullName" />
     <PropertyColumn Title="Создан" Property="p => p.CreatedAt.ToShortDateString()" />
     <TemplateColumn Context="p">
-        <AuthorizeView Roles="Administrator">
-            <a href="/projects/edit/@p.ProjectId">Редактировать</a>
-            <a href="/projects/delete/@p.ProjectId">Удалить</a>
-        </AuthorizeView>
-        <a href="/projects/details/@p.ProjectId">Просмотр</a>
-    </TemplateColumn>
+    <AuthorizeView Roles="Administrator">
+        <a href="/projects/edit/@p.ProjectId" class="btn btn-sm btn-outline-primary me-1">Редактировать</a>
+        <a href="/projects/delete/@p.ProjectId" class="btn btn-sm btn-outline-danger">Удалить</a>
+    </AuthorizeView>
+    <a href="/projects/details/@p.ProjectId" class="btn btn-sm btn-outline-secondary">Просмотр</a>
+</TemplateColumn>
 </QuickGrid>
 
 @code {

@@ -19,10 +19,13 @@ public class SeedData
 
             // 1. Статусы задач
             context.IssueStatuses.AddRange(
-                new IssueStatus { Name = "К выполнению", Ordinal = 1, IsFinal = false },
-                new IssueStatus { Name = "В работе", Ordinal = 2, IsFinal = false },
-                new IssueStatus { Name = "Готово", Ordinal = 3, IsFinal = true },
-                new IssueStatus { Name = "Отклонено", Ordinal = 4, IsFinal = true }
+                new IssueStatus { Name = "На согласовании", Ordinal = 1, IsFinal = false },
+                new IssueStatus { Name = "В разработке", Ordinal = 2, IsFinal = false },
+                new IssueStatus { Name = "Ожидание выделения средств", Ordinal = 3, IsFinal = false },
+                new IssueStatus { Name = "Внесено в план", Ordinal = 4, IsFinal = false },
+                new IssueStatus { Name = "На проверке у экспертов", Ordinal = 5, IsFinal = false },
+                new IssueStatus { Name = "Отклонено", Ordinal = 6, IsFinal = true },
+                 new IssueStatus { Name = "Отправлено в ОПР", Ordinal = 7, IsFinal = true }
             );
 
             // 2. Приоритеты
@@ -121,11 +124,11 @@ public class SeedData
             }
 
             context.SaveChanges();
-            Console.WriteLine("SeedData выполнена успешно.");
+            Console.WriteLine(" Инициализация данных выполнена успешно.");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"КРИТИЧЕСКАЯ ОШИБКА в SeedData: {ex.Message}");
+            Console.WriteLine($"КРИТИЧЕСКАЯ ОШИБКА во время инициализации данных: {ex.Message}");
             Console.WriteLine(ex.StackTrace);
         }
     }

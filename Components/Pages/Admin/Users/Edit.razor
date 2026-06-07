@@ -56,7 +56,7 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Новый пароль (оставьте пустым, чтобы не менять):</label>
+            <label class="form-label">Новый пароль (пустое, если не нужно менять):</label>
             <InputText type="password" @bind-Value="Input.Password" class="form-control" />
             <ValidationMessage For="() => Input.Password" />
         </div>
@@ -68,7 +68,7 @@ else
 {
     <p>Пользователь не найден.</p>
 }
-<a href="/admin/users">Назад к списку</a>
+<a href="/admin/users" class="btn btn-outline-secondary mt-3">← Назад к списку</a>
 
 @code {
     [Parameter]

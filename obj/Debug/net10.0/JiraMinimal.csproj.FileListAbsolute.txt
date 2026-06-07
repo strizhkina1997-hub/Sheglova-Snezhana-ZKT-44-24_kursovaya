@@ -39,6 +39,7 @@ C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Microsoft.Ex
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Mono.TextTemplating.dll
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Plotly.Blazor.dll
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\RBush.dll
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\SixLabors.Fonts.dll
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\SQLitePCLRaw.batteries_v2.dll
@@ -157,8 +158,10 @@ C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\scopedcss\Co
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\scopedcss\bundle\JiraMinimal.styles.css
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\scopedcss\projectbundle\JiraMinimal.bundle.scp.css
+C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\u1hw582hla-{0}-ys0p2cxpx9-ys0p2cxpx9.gz
+C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\j3t5pcruwr-{0}-n9vhu4nmrl-n9vhu4nmrl.gz
+C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\l1p6cbq4um-{0}-gfo19ojvdh-gfo19ojvdh.gz
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\unlu0xluo6-{0}-eu7w3d5g1a-eu7w3d5g1a.gz
-C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\x7uqw04jzj-{0}-khy4lop6wu-khy4lop6wu.gz
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\ghos4cusxm-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\ohfijb24ee-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\yj6b064auz-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -222,7 +225,4 @@ C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\refint\JiraM
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\JiraMinimal.pdb
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\JiraMinimal.genruntimeconfig.cache
 C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\ref\JiraMinimal.dll
-C:\Users\89063\source\repos\Kursovaya\JiraMinimal\bin\Debug\net10.0\Plotly.Blazor.dll
-C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\ofy8zoezeo-{0}-0dr8hr9b97-0dr8hr9b97.gz
-C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\vq8ub8pa5r-{0}-vzpjivaw8p-vzpjivaw8p.gz
-C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\rxt19p0ozg-{0}-vkxxvg2117-vkxxvg2117.gz
+C:\Users\89063\source\repos\Kursovaya\JiraMinimal\obj\Debug\net10.0\compressed\x7uqw04jzj-{0}-br19x3s6xj-br19x3s6xj.gz

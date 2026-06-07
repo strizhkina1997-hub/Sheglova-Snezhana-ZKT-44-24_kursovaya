@@ -8,25 +8,42 @@
 @inject IDbContextFactory<JiraContext> DbFactory
 
 <PageTitle>Графики</PageTitle>
-<h1>Распределение задач по статусам</h1>
+<h1>Аналитика задач</h1>
 
-@if (data.Any())
+<h3>Распределение задач по статусам</h3>
+@if (pieData.Any())
 {
-    <PlotlyChart Config="config" Layout="layout" Data="data" />
+    <PlotlyChart Config="config" Layout="pieLayout" Data="pieData" />
 }
 else
 {
     <p>Нет данных для отображения графика. Создайте задачи в разделе «Задачи».</p>
 }
 
+<hr class="my-4" />
+
+<h3>Загрузка исполнителей по дням (за последние 7 дней)</h3>
+@if (lineData.Any())
+{
+    <PlotlyChart Config="config" Layout="lineLayout" Data="lineData" />
+}
+else
+{
+    <p>Нет данных для отображения графика за последние 7 дней.</p>
+}
+
 @code {
     private Config config = new() { Responsive = true };
-    private Layout layout = new();
-    private IList<ITrace> data = new List<ITrace>();
+    private Layout pieLayout = new();
+    private IList<ITrace> pieData = new List<ITrace>();
+    private Layout lineLayout = new();
+    private IList<ITrace> lineData = new List<ITrace>();
 
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
+
+        // ----- Круговая диаграмма -----
         var statusCounts = await context.Issues
             .Include(i => i.IssueStatus)
             .GroupBy(i => i.IssueStatus.Name)
@@ -37,18 +54,63 @@ else
         {
             var labels = statusCounts.Select(s => (object)s.Status).ToList();
             var values = statusCounts.Select(s => (object)(decimal)s.Count).ToList();
-
-            var pie = new Pie
-            {
-                Labels = labels,
-                Values = values
-            };
-
-            data = new List<ITrace> { pie };
-
-            layout = new Layout
+            var pie = new Pie { Labels = labels, Values = values };
+            pieData = new List<ITrace> { pie };
+            pieLayout = new Layout
             {
                 Title = new Plotly.Blazor.LayoutLib.Title { Text = "Задачи по статусам" }
+            };
+        }
+
+        // ----- Линейный график по исполнителям -----
+        var startDate = DateTime.Today.AddDays(-7);
+        var rawData = await context.Issues
+            .Where(i => i.CreatedAt >= startDate && i.AssigneeId != null)
+            .GroupBy(i => new { i.CreatedAt.Date, i.AssigneeId })
+            .Select(g => new { g.Key.Date, g.Key.AssigneeId, Count = g.Count() })
+            .ToListAsync();
+
+        if (rawData.Any())
+        {
+            var userIds = rawData.Select(x => x.AssigneeId).Distinct().ToList();
+            var users = await context.Users
+                .Where(u => userIds.Contains(u.Id))
+                .ToDictionaryAsync(u => u.Id, u => u.FullName ?? u.Email ?? "Без имени");
+
+            var allDates = rawData.Select(x => x.Date).Distinct().OrderBy(d => d).ToList();
+
+            foreach (var userId in userIds)
+            {
+                var userCounts = rawData
+                    .Where(x => x.AssigneeId == userId)
+                    .ToDictionary(x => x.Date, x => (decimal)x.Count);
+
+                var yValues = allDates.Select(date =>
+                    userCounts.ContainsKey(date) ? userCounts[date] : 0m).ToList();
+
+                
+                string userName = "Неизвестный";
+                if (users.TryGetValue(userId, out var name) && name != null)
+                    userName = name;
+
+                var scatter = new Plotly.Blazor.Traces.Scatter
+                {
+                    X = allDates.Select(d => (object)d.ToString("dd.MM")).ToList(),
+                    Y = yValues.Cast<object>().ToList(),
+                   
+                    Name = userName,
+                    Line = new Plotly.Blazor.Traces.ScatterLib.Line { Width = 2 },
+                    Marker = new Plotly.Blazor.Traces.ScatterLib.Marker { Size = 6 }
+                };
+                lineData.Add(scatter);
+            }
+
+            lineLayout = new Layout
+            {
+                Title = new Plotly.Blazor.LayoutLib.Title { Text = "Количество задач по дням (по исполнителям)" },
+                XAxis = new[] { new XAxis { Title = new Plotly.Blazor.LayoutLib.XAxisLib.Title { Text = "Дата" } } },
+                YAxis = new[] { new YAxis { Title = new Plotly.Blazor.LayoutLib.YAxisLib.Title { Text = "Количество задач" } } },
+                ShowLegend = true
             };
         }
     }

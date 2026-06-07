@@ -13,7 +13,7 @@ public class IssuePriority
     [StringLength(20)]
     public string? Color { get; set; }
 
-    public int Ordinal { get; set; } // Очерёдность для сортировки
+    public int Ordinal { get; set; } 
 
     public virtual ICollection<Issue> Issues { get; set; } = new List<Issue>();
 }

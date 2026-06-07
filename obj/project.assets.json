@@ -135,7 +135,7 @@
           }
         }
       },
-      "Microsoft.AspNetCore.App.Internal.Assets/10.0.7": {
+      "Microsoft.AspNetCore.App.Internal.Assets/10.0.8": {
         "type": "package",
         "build": {
           "build/Microsoft.AspNetCore.App.Internal.Assets.props": {},
@@ -760,15 +760,15 @@
           }
         }
       },
-      "Plotly.Blazor/7.1.0": {
+      "Plotly.Blazor/5.0.0": {
         "type": "package",
         "compile": {
-          "lib/net10.0/Plotly.Blazor.dll": {
+          "lib/net8.0/Plotly.Blazor.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net10.0/Plotly.Blazor.dll": {
+          "lib/net8.0/Plotly.Blazor.dll": {
             "related": ".xml"
           }
         },
@@ -1282,10 +1282,10 @@
         "logo.png"
       ]
     },
-    "Microsoft.AspNetCore.App.Internal.Assets/10.0.7": {
-      "sha512": "ao3i+ks0uOQ7FWacI1hqHkUczebmXrGkUB63Xhkc34QbSzG9nYBlDv9v5l6rtCrHMsDW+13kZlpJrSj1HXddqg==",
+    "Microsoft.AspNetCore.App.Internal.Assets/10.0.8": {
+      "sha512": "v6KocthydFtUHBIRI29YsOHKOgsqcQubkNywVOxiYr4GSDSv+XO/AeyMJywlX+1tGUTGdydu/X7V+Tzeq4SsoA==",
       "type": "package",
-      "path": "microsoft.aspnetcore.app.internal.assets/10.0.7",
+      "path": "microsoft.aspnetcore.app.internal.assets/10.0.8",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1301,7 +1301,7 @@
         "build/Microsoft.AspNetCore.App.Internal.Assets.targets",
         "buildMultiTargeting/Microsoft.AspNetCore.App.Internal.Assets.targets",
         "buildTransitive/Microsoft.AspNetCore.App.Internal.Assets.targets",
-        "microsoft.aspnetcore.app.internal.assets.10.0.7.nupkg.sha512",
+        "microsoft.aspnetcore.app.internal.assets.10.0.8.nupkg.sha512",
         "microsoft.aspnetcore.app.internal.assets.nuspec"
       ]
     },
@@ -2714,29 +2714,28 @@
         "packageIcon.png"
       ]
     },
-    "Plotly.Blazor/7.1.0": {
-      "sha512": "D2Wcnx+SpDQR8xhHlDT16q9lqvOzFPIXPIIXpNVT0yGxyteAy5gjyrtIPqg83HOTQylW6Rf6oX61WZ/lEW0acA==",
+    "Plotly.Blazor/5.0.0": {
+      "sha512": "D8/mGaqMBEbBHy0gE9T9/Q6yYMhtMDYiFWIxePC6xHty1gMn5jKzq7Ko8ynVRdXNCvjGRW5afw/Ke2z5YsmSMg==",
       "type": "package",
-      "path": "plotly.blazor/7.1.0",
+      "path": "plotly.blazor/5.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "build/Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
         "build/Microsoft.AspNetCore.StaticWebAssets.props",
         "build/Plotly.Blazor.props",
         "buildMultiTargeting/Plotly.Blazor.props",
         "buildTransitive/Plotly.Blazor.props",
-        "lib/net10.0/Plotly.Blazor.dll",
-        "lib/net10.0/Plotly.Blazor.xml",
+        "lib/net6.0/Plotly.Blazor.dll",
+        "lib/net6.0/Plotly.Blazor.xml",
+        "lib/net7.0/Plotly.Blazor.dll",
+        "lib/net7.0/Plotly.Blazor.xml",
         "lib/net8.0/Plotly.Blazor.dll",
         "lib/net8.0/Plotly.Blazor.xml",
-        "lib/net9.0/Plotly.Blazor.dll",
-        "lib/net9.0/Plotly.Blazor.xml",
-        "plotly.blazor.7.1.0.nupkg.sha512",
+        "plotly.blazor.5.0.0.nupkg.sha512",
         "plotly.blazor.nuspec",
-        "staticwebassets/plotly-3.5.0.min.js",
-        "staticwebassets/plotly-basic-3.5.0.min.js",
-        "staticwebassets/plotly-interop-7.1.0.js"
+        "staticwebassets/plotly-2.33.0.min.js",
+        "staticwebassets/plotly-basic-1.58.5.min.js",
+        "staticwebassets/plotly-interop-2.33.0.js"
       ]
     },
     "RBush/4.0.0": {
@@ -3090,7 +3089,7 @@
       "ClosedXML >= 0.104.2",
       "ExcelDataReader >= 3.8.0",
       "ExcelDataReader.DataSet >= 3.8.0",
-      "Microsoft.AspNetCore.App.Internal.Assets >= 10.0.7",
+      "Microsoft.AspNetCore.App.Internal.Assets >= 10.0.8",
       "Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter >= 10.0.7",
       "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore >= 10.0.7",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.7",
@@ -3098,7 +3097,7 @@
       "Microsoft.EntityFrameworkCore.Proxies >= 10.0.7",
       "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.7",
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.7",
-      "Plotly.Blazor >= 7.1.0"
+      "Plotly.Blazor >= 5.0.0"
     ]
   },
   "packageFolders": {
@@ -3167,7 +3166,7 @@
           "Microsoft.AspNetCore.App.Internal.Assets": {
             "suppressParent": "All",
             "target": "Package",
-            "version": "[10.0.7, )",
+            "version": "[10.0.8, )",
             "autoReferenced": true
           },
           "Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter": {
@@ -3203,7 +3202,7 @@
           },
           "Plotly.Blazor": {
             "target": "Package",
-            "version": "[7.1.0, )"
+            "version": "[5.0.0, )"
           }
         },
         "imports": [
@@ -3225,7 +3224,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "D:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "D:\\Program Files\\dotnet\\sdk\\10.0.204/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

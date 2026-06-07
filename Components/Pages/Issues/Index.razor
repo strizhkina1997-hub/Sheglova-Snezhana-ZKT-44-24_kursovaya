@@ -17,7 +17,7 @@
 
 <AuthorizeView Roles="Administrator">
     <p>
-        <a href="/issues/create">Добавить задачу</a>
+      <a href="/issues/create" class="btn btn-success mb-3">➕ Добавить задачу</a>
     </p>
 </AuthorizeView>
 
@@ -29,13 +29,13 @@
     <PropertyColumn Title="Исполнитель" Property="i => GetAssigneeName(i)" />
     <PropertyColumn Title="Отдел" Property="i => i.CurrentDepartment.Name" />
     <TemplateColumn Context="i">
-        <a href="/issues/details/@i.IssueId">Просмотр</a>
-        <AuthorizeView Roles="Administrator">
-            <a href="/issues/edit/@i.IssueId">Редактировать</a>
-            <a href="/issues/delete/@i.IssueId">Удалить</a>
-            <a href="/issues/transfer/@i.IssueId">Передать</a>
-        </AuthorizeView>
-    </TemplateColumn>
+    <a href="/issues/details/@i.IssueId" class="btn btn-sm btn-outline-secondary me-1">Просмотр</a>
+    <AuthorizeView Roles="Administrator">
+        <a href="/issues/edit/@i.IssueId" class="btn btn-sm btn-outline-primary me-1">Редактировать</a>
+        <a href="/issues/delete/@i.IssueId" class="btn btn-sm btn-outline-danger me-1">Удалить</a>
+        <a href="/issues/transfer/@i.IssueId" class="btn btn-sm btn-outline-warning">Передать</a>
+    </AuthorizeView>
+</TemplateColumn>
 </QuickGrid>
 
 @code {
